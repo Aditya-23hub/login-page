@@ -1,0 +1,129 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Animated Gradient Background */
+.container {
+  min-height: 100vh;   /* height ki jagah min-height use karo */
+  width: 100%;         /* full width */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #141e30, #243b55, #ff416c, #ff4b2b);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glass Card */
+.card {
+  width: 380px;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  transform-style: preserve-3d;
+  transition: 0.6s;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.card:hover {
+  transform: rotateY(8deg) rotateX(8deg);
+}
+
+.card h2,
+.card h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* Divider */
+.card hr {
+  border: none;
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+}
+
+/* Input Styling */
+.card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.card input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.card input:focus {
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 0 15px #ff416c;
+  transform: scale(1.05);
+}
+
+/* Buttons */
+.card button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  cursor: pointer;
+  transition: 0.4s;
+  margin-bottom: 15px;
+}
+
+.card button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px #ff416c;
+}
+
+/* Dark & Light Mode Support */
+.dark {
+  color: white;
+}
+
+.light {
+  background: linear-gradient(-45deg, #e3f2fd, #ffffff, #bbdefb, #90caf9);
+}
+
+.light .card {
+  background: rgba(255,255,255,0.7);
+  color: #000;
+}
+
+.light .card input {
+  background: rgba(0,0,0,0.1);
+  color: #000;
+}
+
+.light .card button {
+  background: linear-gradient(45deg, #2196f3, #21cbf3);
+}
